@@ -1,27 +1,21 @@
 import logging
 from datetime import datetime, timedelta
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
-import signalplot
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
 """
 Visualization generation for Blog 14: Pipeline Leak Detection from Satellite Data
-Creates minimalist-style visualizations for multi-sensor leak detection.
+Creates visualizations for multi-sensor leak detection using the shared article.mplstyle.
 """
 
 
-
-
-def apply_minimalist_style_manual(ax):
-    """Apply minimalist style components manually to axis."""
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    ax.spines["left"].set_position(("outward", 5))
-    ax.spines["bottom"].set_position(("outward", 5))
 
 
 def generate_methane_time_series():
@@ -105,8 +99,6 @@ def create_main_methane_detection_plot(plot: bool = False):
             label=f"Detected Anomalies (n={len(anomaly_dates)})",
             zorder=4,
         )
-        # Apply minimalist style
-        apply_minimalist_style_manual(ax)
         ax.set_xlabel("Date", fontsize=11)
         ax.set_ylabel("CH₄ Column Density (ppb)", fontsize=11)
         ax.set_title(
@@ -172,7 +164,6 @@ def create_multi_sensor_fusion_plot(plot: bool = False):
         ax1 = plt.subplot(2, 2, 1)
         im1 = ax1.contourf(X, Y, tropomi, levels=15, cmap="YlOrRd")
         ax1.plot(leak_x, leak_y, "k*", markersize=20, label="Pipeline Location")
-        apply_minimalist_style_manual(ax1)
         ax1.set_xlabel("Easting (km)", fontsize=9)
         ax1.set_ylabel("Northing (km)", fontsize=9)
         ax1.set_title(
@@ -190,7 +181,6 @@ def create_multi_sensor_fusion_plot(plot: bool = False):
         ax2 = plt.subplot(2, 2, 2)
         im2 = ax2.contourf(X, Y, sentinel2, levels=15, cmap="RdYlGn")
         ax2.plot(leak_x, leak_y, "k*", markersize=20, label="Pipeline Location")
-        apply_minimalist_style_manual(ax2)
         ax2.set_xlabel("Easting (km)", fontsize=9)
         ax2.set_ylabel("Northing (km)", fontsize=9)
         ax2.set_title(
@@ -208,7 +198,6 @@ def create_multi_sensor_fusion_plot(plot: bool = False):
         ax3 = plt.subplot(2, 2, 3)
         im3 = ax3.contourf(X, Y, sentinel1, levels=15, cmap="RdYlGn")
         ax3.plot(leak_x, leak_y, "k*", markersize=20, label="Pipeline Location")
-        apply_minimalist_style_manual(ax3)
         ax3.set_xlabel("Easting (km)", fontsize=9)
         ax3.set_ylabel("Northing (km)", fontsize=9)
         ax3.set_title(
@@ -233,7 +222,6 @@ def create_multi_sensor_fusion_plot(plot: bool = False):
         ax4.plot(leak_x, leak_y, "k*", markersize=20, label="Pipeline Location")
         # Add contour for high confidence detection
         ax4.contour(X, Y, fused_score, levels=[60], colors="cyan", linewidths=3, linestyles="--")
-        apply_minimalist_style_manual(ax4)
         ax4.set_xlabel("Easting (km)", fontsize=9)
         ax4.set_ylabel("Northing (km)", fontsize=9)
         ax4.set_title(
@@ -266,7 +254,6 @@ def create_multi_sensor_fusion_plot(plot: bool = False):
 
 def main():
     """Generate all visualizations for Blog 14."""
-    signalplot.apply(font_family="serif")
     logger.info("Blog 14: Satellite Leak Detection - Visualizations")
     logger.info()
     create_main_methane_detection_plot()

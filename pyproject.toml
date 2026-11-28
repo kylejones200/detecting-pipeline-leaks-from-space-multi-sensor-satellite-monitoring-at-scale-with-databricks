@@ -9,7 +9,9 @@ dependencies = [
     "pytest>=8.0",
     "matplotlib>=3.10.9",
     "numpy>=2.4.4",
-    "signalplot>=0.1",
+    "pandas>=2.3.3",
+    "pyspark>=3.5",
+    "apache-sedona[spark]>=1.7",
 ]
 
 [tool.uv]
