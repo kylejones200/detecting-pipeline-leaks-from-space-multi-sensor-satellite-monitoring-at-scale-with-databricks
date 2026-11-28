@@ -70,6 +70,7 @@ Gold (Anomaly Scoring):
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 from pyspark.sql.types import *
+import pandas as pd
 
 # Geospatial (Sedona for spatial SQL + Mosaic for visualization)
 from sedona.register import SedonaRegistrator
@@ -208,6 +209,7 @@ def ingest_tropomi_methane(spark, date_range, catalog_path):
         StructField("ch4_column_ppb", DoubleType()),  # Column-averaged methane
         StructField("ch4_precision_ppb", DoubleType()),
         StructField("qa_value", DoubleType()),  # Quality flag (>0.5 = good)
+        StructField("data_source", StringType()),
     ])
     
     # In production, use actual NetCDF reader
@@ -234,13 +236,14 @@ def ingest_tropomi_methane(spark, date_range, catalog_path):
             
             rows.append({
                 'observation_id': f"TROPO_{date.strftime('%Y%m%d')}_{_}",
-                'date': date,
+                'date': date.date(),
                 'time_utc': datetime.combine(date, datetime.min.time()),
                 'latitude': lat,
                 'longitude': lon,
                 'ch4_column_ppb': baseline_ch4,
                 'ch4_precision_ppb': 15.0,
-                'qa_value': 0.85
+                'qa_value': 0.85,
+                'data_source': 'SYNTHETIC (not TROPOMI)'
             })
     
     df = spark.createDataFrame(rows, schema=tropomi_schema)
@@ -281,9 +284,7 @@ def ingest_sentinel2_optical(spark, date_range, catalog_path):
     # Read Sentinel-2 tiles, extract ROI, compute per-pixel bands
     # Store: date, lat, lon, B02 (blue), B03 (green), B04 (red), B08 (NIR), cloud_mask
     
-    print("Sentinel-2 ingestion (simulated)")
-    # Implementation details omitted for brevity
-    pass
+    raise NotImplementedError("Sentinel-2 ingestion is not implemented in this article")
 def ingest_sentinel1_sar(spark, date_range, catalog_path):
     """
     Ingest Sentinel-1 SAR coherence.
