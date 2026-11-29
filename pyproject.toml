@@ -1,40 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
-name = "detecting-pipeline-leaks-from-space-multi-sensor-satellite-monitoring-at-scale-w"
+name = "detecting-pipeline-leaks-from-space"
 version = "0.1.0"
-description = "Companion code for Medium article: detecting pipeline leaks from space multi sensor satellite monitoring at scale with databricks"
+description = "Companion code for the Medium article on multi-sensor satellite pipeline leak detection"
 readme = "README.md"
 requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Kyle Jones" }]
 dependencies = [
-    "pydantic>=2.10.0",
-    "pytest>=8.0",
-    "matplotlib>=3.10.9",
-    "numpy>=2.4.4",
-    "pandas>=2.3.3",
-    "pyspark>=3.5",
-    "apache-sedona[spark]>=1.7",
+  "duckdb>=1.1",
+  "matplotlib>=3.8",
+  "numpy>=1.26",
+  "pandas>=2.2",
 ]
 
-[tool.uv]
-package = false
+[project.scripts]
+pipeline-leaks = "pipeline_leaks.cli:main"
 
-[tool.ruff]
-target-version = "py312"
-line-length = 100
+[dependency-groups]
+dev = ["pytest>=8.0", "ruff>=0.11"]
+# The article's Databricks code (article.md) imports these; the local package does not.
+# Install with `uv sync --group databricks` (needs a Java runtime).
+databricks = ["pyspark>=3.5", "apache-sedona[spark]>=1.7"]
 
-[tool.ruff.lint]
-select = ["E", "F", "I", "UP"]
+[tool.hatch.build.targets.wheel]
+packages = ["src/pipeline_leaks"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
 
-[build-system]
-requires = ["maturin>=1.7,<2.0"]
-build-backend = "maturin"
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".pre-commit"]
 
-# Optional Rust extension — build with:
-#   pip install maturin && maturin develop --release -m rust/py/Cargo.toml
-[tool.maturin]
-manifest-path = "rust/py/Cargo.toml"
-module-name = "detecting_pipeline_leaks_from_space_multi_sensor_satellite_monitoring_at_scale_with_databricks_rs"
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "PLR2004", "T201"]
 
+[tool.ruff.lint.per-file-ignores]
+# Tests assert literal values taken from the article; magic-value checks apply to src/ only.
+"tests/**" = ["PLR2004", "T201"]
