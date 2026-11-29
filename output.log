@@ -1,0 +1,26 @@
+SIMULATED data: seeded generators stand in for TROPOMI, Sentinel-2 and Sentinel-1 (no satellite files are read).
+Sensor ranges come from the article's text; nothing is calibrated to the article's example output, so its alert numbers are not expected to reappear.
+Step 3: article TROPOMI generator (seed 42)
+Ingested TROPOMI CH4: 4500 observations
+  Date range: 2025-09-10 to 2025-10-24
+  CH4 range: 1749.6 to 1989.9 ppb
+Step 2: 768 tiles of 0.0025 deg in a 0.0045 deg buffer around a 3-vertex pipeline
+Simulated leaks: -40711_13629, -40763_13610, -40776_13609 from 2025-10-24
+Step 4: silver.multisensor_features 34560 tile-days (2025-09-10 to 2025-10-24)
+Step 5: 768 tile baselines, 6144 scored tile-days, CURRENT_DATE = 2025-10-24
+Leak Score Statistics (as-of day):
+  Total tiles monitored: 768
+  Mean score: 0.02
+  Std dev: 0.63
+  Max score: 2.74
+  95th percentile: 1.10
+No leak alerts above threshold
+Simulated leak tiles among alerts: 0 of 3; other alerts: 0
+Simulated leak tiles rank 1, 2, 3 of 768 tiles by leak_score
+Largest possible z with one outlier (median baseline dates): CH4 n=31 -> 5.48; NDVI n=7 -> 2.45; coherence n=6 -> 2.24
+Leak age  0 days: leak-tile scores 2.18, 2.74, 2.24
+Leak age  5 days: leak-tile scores 1.37, 1.72, 1.44
+Leak age 10 days: leak-tile scores 0.94, 1.20, 0.94
+DuckDB vs pandas: 6144 score rows each, leak_score agrees within 1e-09: yes, same alerts: yes
+Figure 1: detected anomalies n=13
+Wrote figures/methane_detection.png and figures/multi_sensor_fusion.png
